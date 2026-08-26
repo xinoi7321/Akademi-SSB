@@ -30,7 +30,7 @@ export default function AdminDashboard() {
           <NavLink
             key={c.to}
             to={c.to}
-            className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:-translate-y-1 transition duration-300 flex flex-col items-center gap-3 text-center"
+            className="bg-slate-100 border border-slate-200 rounded-2xl p-6 shadow-sm hover:-translate-y-1 transition duration-300 flex flex-col items-center gap-3 text-center"
           >
             <span className="text-3xl">{c.icon}</span>
             <span className="font-semibold text-slate-700 text-sm">{c.label}</span>

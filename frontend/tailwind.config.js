@@ -20,7 +20,7 @@ export default {
         display: ['Playfair Display', 'Georgia', 'serif'],
       },
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(135deg,#154284 0%,#0e2c58 55%,#cd122d 100%)', // blaugrana
+        'brand-gradient': 'linear-gradient(135deg,#154284 0%,#0e2c58 55%,#cd122d 100%)', // blaugrana (Barça)
         'accent-gradient': 'linear-gradient(135deg,#f5d796 0%,#fdc52c 100%)',
         'pitch-lines': "linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
       },

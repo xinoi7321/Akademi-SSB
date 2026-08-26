@@ -104,22 +104,38 @@ export default function Home() {
     api.get('/prestasi').then(setPrestasi).catch(() => {});
   }, []);
 
+  const heroBackgrounds = Array.isArray(profil?.backgrounds) && profil.backgrounds.length
+    ? profil.backgrounds
+    : profil?.background ? [profil.background] : [];
+  const [activeHero, setActiveHero] = useState(0);
+  useEffect(() => {
+    setActiveHero(0);
+    if (heroBackgrounds.length <= 1) return undefined;
+    const t = setInterval(() => setActiveHero((i) => (i + 1) % heroBackgrounds.length), 4500);
+    return () => clearInterval(t);
+  }, [profil]);
+
   return (
     <div>
       {/* Hero */}
-      <section
-        className="hero-academy"
-        style={{
-          backgroundImage: profil?.background ? `url(${fileUrl(profil.background)})` : undefined,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundColor: '#0c1e3e',
-        }}
-      >
+      <section className="hero-academy bg-brand">
+        <div className="hero-bg">
+          {heroBackgrounds.length === 0 ? (
+            <div className="hero-slide is-active" />
+          ) : (
+            heroBackgrounds.map((bg, i) => (
+              <div
+                key={i}
+                className={`hero-slide ${i === activeHero ? 'is-active' : ''}`}
+                style={{ backgroundImage: `url(${fileUrl(bg)})` }}
+              />
+            ))
+          )}
+        </div>
         <div className="hero-overlay" />
         <div className="hero-inner">
           {profil?.logo && (
-            <img src={fileUrl(profil.logo)} alt="Logo akademi" className="w-20 h-20 object-contain bg-white rounded-2xl p-2 shadow-lg mx-auto mb-5" />
+            <img src={fileUrl(profil.logo)} alt="Logo akademi" className="w-20 h-20 object-contain bg-slate-100 rounded-2xl p-2 shadow-lg mx-auto mb-5" />
           )}
           <span className="badge-pill mb-4">Football Academy</span>
           <h1 className="text-white text-4xl sm:text-6xl font-display font-bold mb-4 drop-shadow-md leading-tight">
@@ -138,7 +154,7 @@ export default function Home() {
       {/* Statistik */}
       {statistik.length > 0 && (
         <AnimatedSection>
-          <section className="bg-white border-b border-slate-200">
+          <section className="bg-slate-100 border-b border-slate-200">
             <div className="max-w-[1140px] mx-auto px-5 py-10 grid grid-cols-2 md:grid-cols-4 gap-6">
               {statistik.map((s) => (
                 <div key={s.id} className="text-center">
@@ -201,7 +217,7 @@ export default function Home() {
 
       {/* Pelatih */}
       <AnimatedSection>
-        <section className="bg-white border-y border-slate-200 py-14">
+        <section className="bg-slate-100 border-y border-slate-200 py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Tim Kepelatihan" title="Pelatih Kami" cta="Lihat semua pelatih" ctaTo="/pelatih" />
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -247,7 +263,7 @@ export default function Home() {
 
       {/* Peserta */}
       <AnimatedSection>
-        <section className="bg-white border-y border-slate-200 py-14">
+        <section className="bg-slate-100 border-y border-slate-200 py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Skuad Akademi" title="Peserta" cta="Lihat semua peserta" ctaTo="/peserta" />
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -292,7 +308,7 @@ export default function Home() {
 
       {/* Dokumentasi */}
       <AnimatedSection>
-        <section className="bg-white border-y border-slate-200 py-14">
+        <section className="bg-slate-100 border-y border-slate-200 py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Momen Akademi" title="Dokumentasi Kegiatan" cta="Lihat semua dokumentasi" ctaTo="/dokumentasi" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -332,7 +348,7 @@ export default function Home() {
 
       {/* Testimonial */}
       <AnimatedSection>
-        <section className="bg-white border-y border-slate-200 py-14">
+        <section className="bg-slate-100 border-y border-slate-200 py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Kata Mereka" title="Testimonial" cta="Lihat semua testimonial" ctaTo="/testimonial" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -376,7 +392,7 @@ export default function Home() {
 
       {/* Partnership */}
       <AnimatedSection>
-        <section className="bg-white border-t border-slate-200 py-14">
+        <section className="bg-slate-100 border-t border-slate-200 py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Didukung Oleh" title="Partnership" cta="Lihat semua mitra" ctaTo="/partnership" />
             <div className="partner-grid">

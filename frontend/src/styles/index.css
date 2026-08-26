@@ -10,7 +10,8 @@
     @apply scroll-smooth;
   }
   body {
-    @apply font-sans bg-slate-50 text-slate-800 antialiased leading-relaxed;
+    @apply font-sans text-slate-800 antialiased leading-relaxed;
+    background-color: #e2e8f0; /* abu-abu (bukan putih menyala) */
   }
   h1, h2, h3, h4 {
     @apply font-display text-slate-800;
@@ -54,7 +55,7 @@
     @apply max-w-[1140px] mx-auto px-5 py-3 flex items-center justify-between gap-3;
   }
   .brand {
-    @apply font-display font-bold text-base text-white bg-white/15 px-4 py-1.5 rounded-full backdrop-blur;
+    @apply font-display font-bold text-base text-white bg-slate-100/15 px-4 py-1.5 rounded-full backdrop-blur;
   }
   .nav-links {
     @apply flex gap-1.5 items-center;
@@ -63,10 +64,10 @@
     @apply px-3 py-2 rounded-full opacity-90 text-sm font-medium transition duration-200;
   }
   .nav-links a.active, .nav-links a:hover {
-    @apply opacity-100 bg-white/25 -translate-y-0.5;
+    @apply opacity-100 bg-slate-100/25 -translate-y-0.5;
   }
   .nav-toggle {
-    @apply flex items-center justify-center bg-white/20 border-0 text-white w-10 h-10 rounded-xl text-xl cursor-pointer;
+    @apply flex items-center justify-center bg-slate-100/20 border-0 text-white w-10 h-10 rounded-xl text-xl cursor-pointer;
   }
 
   /* ---- Footer (kept; Footer.jsx uses inline Tailwind) ---- */
@@ -83,7 +84,7 @@
     @apply opacity-95 font-medium transition hover:opacity-100 hover:underline;
   }
   .admin-link {
-    @apply inline-block mt-1 text-white bg-white/20 px-4 py-1.5 rounded-full font-semibold transition hover:bg-white/30;
+    @apply inline-block mt-1 text-white bg-slate-100/20 px-4 py-1.5 rounded-full font-semibold transition hover:bg-slate-100/30;
   }
 
   /* ---- Stats ---- */
@@ -91,7 +92,7 @@
     @apply grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-5 my-10;
   }
   .stat-card {
-    @apply relative bg-white border border-slate-200 rounded-2xl p-6 text-center overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+    @apply relative bg-slate-100 border border-slate-200 rounded-2xl p-6 text-center overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
   }
   .stat-card::before {
     @apply content-[''] absolute top-0 left-0 right-0 h-[5px] bg-brand-gradient;
@@ -107,7 +108,7 @@
   }
 
   .section-preview {
-    @apply bg-white border border-slate-200 rounded-2xl p-7 my-7 shadow-sm;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl p-7 my-7 shadow-sm;
   }
   .section-preview h2 {
     @apply mt-0;
@@ -118,7 +119,7 @@
     @apply grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-5 my-10;
   }
   .quick-card {
-    @apply bg-white border border-slate-200 rounded-2xl p-7 text-center font-semibold text-slate-800 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-soft flex flex-col items-center gap-3;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl p-7 text-center font-semibold text-slate-800 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-soft flex flex-col items-center gap-3;
   }
   .quick-card .quick-icon {
     @apply w-16 h-16 rounded-full flex items-center justify-center text-2xl text-white shadow-glow;
@@ -135,7 +136,7 @@
     @apply bg-transparent text-white border-2 border-white/70 shadow-none;
   }
   .btn-outline:hover {
-    @apply bg-white/15 shadow-none;
+    @apply bg-slate-100/15 shadow-none;
   }
   .btn-link {
     @apply bg-none border-0 text-brand cursor-pointer px-1.5 text-sm font-sans;
@@ -149,7 +150,7 @@
     @apply grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-6 mt-5;
   }
   .clickable-card, .gallery-card {
-    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden block shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl overflow-hidden block shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
   }
   .clickable-card img, .gallery-card img {
     @apply w-full h-[170px] object-cover block transition-transform duration-500 ease-out;
@@ -181,7 +182,7 @@
 
   /* ---- Sambutan ---- */
   .sambutan-grid {
-    @apply grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 mt-6 bg-white border border-slate-200 rounded-2xl p-8 shadow-sm;
+    @apply grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 mt-6 bg-slate-100 border border-slate-200 rounded-2xl p-8 shadow-sm;
   }
   .sambutan-photo {
     @apply text-center;
@@ -198,7 +199,7 @@
     @apply grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-6 mt-5;
   }
   .staff-card {
-    @apply text-center bg-white border border-slate-200 rounded-2xl p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+    @apply text-center bg-slate-100 border border-slate-200 rounded-2xl p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
   }
   .staff-card img, .staff-card .photo-placeholder.avatar {
     @apply w-24 h-24 rounded-full object-cover mx-auto mb-3 block border-4 border-transparent ring-4 ring-brand/20;
@@ -247,10 +248,10 @@
 
   /* ---- Admin ---- */
   .admin-login-page {
-    @apply min-h-screen flex items-center justify-center bg-slate-50 p-6;
+    @apply min-h-screen flex items-center justify-center bg-slate-100 p-6;
   }
   .admin-login-form {
-    @apply bg-white border border-slate-200 rounded-2xl p-8 w-[340px] shadow-soft;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl p-8 w-[340px] shadow-soft;
   }
   .admin-shell {
     @apply grid grid-cols-1 md:grid-cols-[250px_1fr] min-h-screen;
@@ -268,7 +269,7 @@
     @apply px-3 py-2 rounded-xl text-sm opacity-90 transition duration-200;
   }
   .admin-sidebar nav a.active, .admin-sidebar nav a:hover {
-    @apply bg-white/20 opacity-100;
+    @apply bg-slate-100/20 opacity-100;
   }
   .admin-sidebar-footer {
     @apply border-t border-white/25 pt-4 text-sm;
@@ -277,7 +278,7 @@
     @apply p-8 max-w-[960px];
   }
   .admin-form {
-    @apply bg-white border border-slate-200 rounded-2xl p-7 max-w-[680px] shadow-sm;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl p-7 max-w-[680px] shadow-sm;
   }
   .admin-form-inline {
     @apply flex gap-2 flex-wrap items-end my-4;
@@ -286,7 +287,7 @@
     @apply p-2 px-3 border border-slate-200 rounded-xl;
   }
   .admin-table {
-    @apply w-full border-collapse mt-6 bg-white rounded-2xl overflow-hidden shadow-sm;
+    @apply w-full border-collapse mt-6 bg-slate-100 rounded-2xl overflow-hidden shadow-sm;
   }
   .admin-table th, .admin-table td {
     @apply text-left p-3 border-b border-slate-200 text-sm;
@@ -304,7 +305,7 @@
     @apply grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-4 mt-6;
   }
   .admin-gallery-item {
-    @apply bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm;
+    @apply bg-slate-100 border border-slate-200 rounded-xl p-3 text-center shadow-sm;
   }
   .admin-gallery-item img {
     @apply w-full h-[120px] object-cover rounded-lg mb-2;
@@ -351,7 +352,22 @@
 @layer components {
   /* ---- Hero ---- */
   .hero-academy {
-    @apply relative overflow-hidden text-white text-center;
+    @apply relative overflow-hidden text-white text-center bg-brand;
+  }
+  .hero-academy .hero-bg {
+    @apply absolute inset-0 overflow-hidden;
+  }
+  .hero-academy .hero-slide {
+    @apply absolute inset-0 bg-cover bg-center opacity-0;
+    transition: opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero-academy .hero-slide.is-active {
+    @apply opacity-100;
+    animation: hero-zoom 6s ease-out forwards;
+  }
+  @keyframes hero-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
   }
   .hero-academy .hero-overlay {
     @apply absolute inset-0 bg-gradient-to-b from-brand/80 via-brand/70 to-brand;
@@ -373,7 +389,7 @@
 
   /* ---- Player / participant card ---- */
   .player-card {
-    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl overflow-hidden text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
   }
   .player-card .player-photo {
     @apply w-full aspect-square object-cover bg-slate-100;
@@ -387,7 +403,7 @@
 
   /* ---- Coach card ---- */
   .coach-card {
-    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
   }
   .coach-card img, .coach-card .photo-placeholder.avatar {
     @apply w-full aspect-[4/5] object-cover;
@@ -398,7 +414,7 @@
 
   /* ---- Schedule table ---- */
   .schedule-table {
-    @apply w-full border-collapse mt-6 bg-white rounded-2xl overflow-hidden shadow-sm;
+    @apply w-full border-collapse mt-6 bg-slate-100 rounded-2xl overflow-hidden shadow-sm;
   }
   .schedule-table th {
     @apply bg-brand text-white text-left p-3 text-sm font-display uppercase tracking-wide;
@@ -407,12 +423,12 @@
     @apply text-left p-3 border-b border-slate-100 text-sm;
   }
   .schedule-table tr:hover td {
-    @apply bg-slate-50;
+    @apply bg-slate-100;
   }
 
   /* ---- Testimonial card ---- */
   .testimonial-card {
-    @apply bg-white border border-slate-200 rounded-2xl p-6 shadow-sm relative;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl p-6 shadow-sm relative;
   }
   .testimonial-stars {
     @apply text-accent text-sm mb-2 tracking-wider;
@@ -429,7 +445,7 @@
     @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 mt-6;
   }
   .partner-card {
-    @apply bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
   }
   .partner-card img {
     @apply h-14 object-contain;
@@ -437,7 +453,7 @@
 
   /* ---- Program card ---- */
   .program-card {
-    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft flex flex-col;
+    @apply bg-slate-100 border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft flex flex-col;
   }
   .program-card img {
     @apply w-full h-44 object-cover;

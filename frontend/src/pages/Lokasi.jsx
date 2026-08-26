@@ -23,7 +23,7 @@ export default function Lokasi() {
           </div>
         )}
         {items.map((l) => (
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" key={l.id}>
+          <div className="bg-slate-100 border border-slate-200 rounded-2xl overflow-hidden shadow-sm" key={l.id}>
             <div className="grid grid-cols-1 md:grid-cols-2">
               <div>
                 {l.maps_embed ? (

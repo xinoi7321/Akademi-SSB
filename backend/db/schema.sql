@@ -22,8 +22,11 @@ CREATE TABLE IF NOT EXISTS profil_akademi (
   maps TEXT DEFAULT '',
   background TEXT DEFAULT '',
   video_url TEXT DEFAULT '',
+  backgrounds TEXT DEFAULT '[]',
   CONSTRAINT single_row CHECK (id = 1)
 );
+
+ALTER TABLE profil_akademi ADD COLUMN IF NOT EXISTS backgrounds TEXT DEFAULT '[]';
 
 CREATE TABLE IF NOT EXISTS misi (
   id SERIAL PRIMARY KEY,

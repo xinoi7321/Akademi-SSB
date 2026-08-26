@@ -54,7 +54,7 @@ export default function Navbar() {
       <div className="max-w-[1140px] mx-auto px-5 flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2 font-display font-bold text-lg text-white tracking-wide">
           {profil?.logo ? (
-            <img src={fileUrl(profil.logo)} alt="Logo" className="w-9 h-9 object-contain bg-white rounded-full p-1" />
+            <img src={fileUrl(profil.logo)} alt="Logo" className="w-9 h-9 object-contain bg-slate-100 rounded-full p-1" />
           ) : (
             <span className="w-9 h-9 rounded-full bg-accent-gradient flex items-center justify-center text-brand font-bold">⚽</span>
           )}

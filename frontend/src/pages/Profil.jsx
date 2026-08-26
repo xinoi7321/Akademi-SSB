@@ -15,12 +15,12 @@ export default function Profil() {
     <div className="page-content">
       <PageHeader title="Profil & Sejarah" subtitle="Mengenal lebih dekat akademi kami" />
       <div className="container">
-        <div className="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm mb-8">
+        <div className="bg-slate-100 border border-slate-200 rounded-2xl p-7 shadow-sm mb-8">
           <h2 className="text-2xl font-display font-bold mb-3">Visi</h2>
           <p className="text-slate-600 leading-relaxed">{profil?.visi || 'Belum ada data visi.'}</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm mb-8">
+        <div className="bg-slate-100 border border-slate-200 rounded-2xl p-7 shadow-sm mb-8">
           <h2 className="text-2xl font-display font-bold mb-3">Misi</h2>
           {misi.length > 0 ? (
             <ul className="list-disc pl-5 space-y-2 text-slate-600">
@@ -31,7 +31,7 @@ export default function Profil() {
           )}
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm">
+        <div className="bg-slate-100 border border-slate-200 rounded-2xl p-7 shadow-sm">
           <h2 className="text-2xl font-display font-bold mb-3">Sejarah</h2>
           <p className="text-slate-600 leading-relaxed whitespace-pre-wrap">{profil?.sejarah || 'Belum ada data sejarah.'}</p>
         </div>

@@ -47,7 +47,7 @@ export default function BeritaDetail() {
           </div>
         )}
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-100 border border-slate-200 rounded-2xl p-6 shadow-sm">
           <p className="text-slate-600 leading-relaxed whitespace-pre-wrap">{berita.deskripsi}</p>
         </div>
       </div>

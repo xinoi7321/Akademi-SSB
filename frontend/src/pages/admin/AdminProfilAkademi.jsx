@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import ImageUploadField from '../../components/ImageUploadField';
+import MultiImageUpload from '../../components/MultiImageUpload';
 
 const empty = {
   nama_akademi: '', singkatan: '', alamat: '', telepon: '',
-  email: '', logo: '', visi: '', sejarah: '', maps: '', background: '', video_url: '',
+  email: '', logo: '', visi: '', sejarah: '', maps: '', background: '', backgrounds: [], video_url: '',
 };
 
 export default function AdminProfilAkademi() {
@@ -17,6 +18,10 @@ export default function AdminProfilAkademi() {
 
   function set(field, value) {
     setForm((f) => ({ ...f, [field]: value }));
+  }
+
+  function setBackgrounds(list) {
+    setForm((f) => ({ ...f, backgrounds: list, background: list[0] || '' }));
   }
 
   async function handleSubmit(e) {
@@ -49,7 +54,7 @@ export default function AdminProfilAkademi() {
         <div className="field"><label>Video Profil (URL, opsional)</label>
           <input value={form.video_url} onChange={(e) => set('video_url', e.target.value)} placeholder="https://youtube.com/..." /></div>
         <ImageUploadField label="Logo Akademi" value={form.logo} onChange={(url) => set('logo', url)} />
-        <ImageUploadField label="Background Hero Beranda" value={form.background} onChange={(url) => set('background', url)} />
+        <MultiImageUpload label="Background Hero Beranda (bisa lebih dari 1, akan berganti otomatis)" values={form.backgrounds} onChange={setBackgrounds} max={10} />
         <div className="field"><label>Visi</label>
           <textarea value={form.visi} onChange={(e) => set('visi', e.target.value)} /></div>
         <div className="field"><label>Sejarah</label>
