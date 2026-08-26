@@ -1,0 +1,448 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply font-sans bg-slate-50 text-slate-800 antialiased leading-relaxed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-slate-800;
+  }
+}
+
+/* ============================================================
+   COMPONENTS (ported semantic classes + enhancements)
+   ============================================================ */
+@layer components {
+  /* ---- Layout helpers ---- */
+  .container {
+    @apply max-w-[1140px] mx-auto px-5 py-10;
+  }
+  .page-content {
+    @apply min-h-[70vh];
+  }
+  .page-lead {
+    @apply text-slate-500 mb-6 text-[1.02rem] leading-relaxed;
+  }
+
+  /* ---- Section title ---- */
+  .section-title {
+    @apply text-center mx-auto mb-8 max-w-[720px];
+  }
+  .section-title h2, .section-title h1 {
+    @apply inline-block relative pb-2;
+  }
+  .section-title h2::after, .section-title h1::after {
+    @apply content-[''] absolute left-1/2 -translate-x-1/2 bottom-0 h-1 w-16 rounded bg-accent-gradient;
+  }
+  .section-title p {
+    @apply text-slate-500 mt-2;
+  }
+
+  /* ---- Navbar (kept for compatibility; Navbar.jsx uses inline Tailwind) ---- */
+  .navbar {
+    @apply bg-brand-gradient text-white sticky top-0 z-50 shadow-glow;
+  }
+  .navbar-inner {
+    @apply max-w-[1140px] mx-auto px-5 py-3 flex items-center justify-between gap-3;
+  }
+  .brand {
+    @apply font-display font-bold text-base text-white bg-white/15 px-4 py-1.5 rounded-full backdrop-blur;
+  }
+  .nav-links {
+    @apply flex gap-1.5 items-center;
+  }
+  .nav-links a {
+    @apply px-3 py-2 rounded-full opacity-90 text-sm font-medium transition duration-200;
+  }
+  .nav-links a.active, .nav-links a:hover {
+    @apply opacity-100 bg-white/25 -translate-y-0.5;
+  }
+  .nav-toggle {
+    @apply flex items-center justify-center bg-white/20 border-0 text-white w-10 h-10 rounded-xl text-xl cursor-pointer;
+  }
+
+  /* ---- Footer (kept; Footer.jsx uses inline Tailwind) ---- */
+  .footer {
+    @apply text-center text-white bg-brand-gradient py-10 px-4 mt-14 rounded-t-3xl;
+  }
+  .footer p {
+    @apply my-1 opacity-95;
+  }
+  .footer-links {
+    @apply flex gap-5 justify-center flex-wrap mt-4 mb-2;
+  }
+  .footer-links a {
+    @apply opacity-95 font-medium transition hover:opacity-100 hover:underline;
+  }
+  .admin-link {
+    @apply inline-block mt-1 text-white bg-white/20 px-4 py-1.5 rounded-full font-semibold transition hover:bg-white/30;
+  }
+
+  /* ---- Stats ---- */
+  .stat-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-5 my-10;
+  }
+  .stat-card {
+    @apply relative bg-white border border-slate-200 rounded-2xl p-6 text-center overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+  }
+  .stat-card::before {
+    @apply content-[''] absolute top-0 left-0 right-0 h-[5px] bg-brand-gradient;
+  }
+  .stat-card strong {
+    @apply block text-3xl font-display font-bold bg-brand-gradient bg-clip-text text-transparent;
+  }
+  .stat-card span {
+    @apply block font-semibold text-base mt-1;
+  }
+  .stat-card small {
+    @apply text-slate-500;
+  }
+
+  .section-preview {
+    @apply bg-white border border-slate-200 rounded-2xl p-7 my-7 shadow-sm;
+  }
+  .section-preview h2 {
+    @apply mt-0;
+  }
+
+  /* ---- Quick links ---- */
+  .quick-links {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-5 my-10;
+  }
+  .quick-card {
+    @apply bg-white border border-slate-200 rounded-2xl p-7 text-center font-semibold text-slate-800 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-soft flex flex-col items-center gap-3;
+  }
+  .quick-card .quick-icon {
+    @apply w-16 h-16 rounded-full flex items-center justify-center text-2xl text-white shadow-glow;
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    @apply bg-brand-gradient text-white border-0 px-5 py-2.5 rounded-full cursor-pointer text-sm font-semibold font-sans inline-block shadow-glow transition duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(79,70,229,0.40)];
+  }
+  .btn:disabled {
+    @apply opacity-60 cursor-not-allowed transform-none;
+  }
+  .btn-outline {
+    @apply bg-transparent text-white border-2 border-white/70 shadow-none;
+  }
+  .btn-outline:hover {
+    @apply bg-white/15 shadow-none;
+  }
+  .btn-link {
+    @apply bg-none border-0 text-brand cursor-pointer px-1.5 text-sm font-sans;
+  }
+  .btn-link.danger {
+    @apply text-red-600;
+  }
+
+  /* ---- Cards / galleries ---- */
+  .card-grid, .gallery-grid {
+    @apply grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-6 mt-5;
+  }
+  .clickable-card, .gallery-card {
+    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden block shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+  }
+  .clickable-card img, .gallery-card img {
+    @apply w-full h-[170px] object-cover block transition-transform duration-500 ease-out;
+  }
+  .clickable-card:hover img, .gallery-card:hover img {
+    @apply scale-105;
+  }
+  .clickable-card h3 {
+    @apply p-4 m-0 text-base;
+  }
+  .gallery-card-body {
+    @apply p-4;
+  }
+  .gallery-card-body h3 {
+    @apply m-0 mb-1;
+  }
+  .gallery-card .meta {
+    @apply text-slate-500 text-sm my-1;
+  }
+  .photo-placeholder {
+    @apply bg-slate-100 text-slate-500 h-[170px] flex items-center justify-center text-center p-2 text-sm;
+  }
+  .photo-placeholder.avatar {
+    @apply rounded-full w-24 h-24 mx-auto text-2xl font-bold text-white bg-brand-gradient;
+  }
+  .back-link {
+    @apply inline-block mb-4 text-brand font-semibold transition hover:underline;
+  }
+
+  /* ---- Sambutan ---- */
+  .sambutan-grid {
+    @apply grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 mt-6 bg-white border border-slate-200 rounded-2xl p-8 shadow-sm;
+  }
+  .sambutan-photo {
+    @apply text-center;
+  }
+  .sambutan-photo img {
+    @apply w-full rounded-2xl object-cover aspect-[3/4] shadow-sm;
+  }
+  .sambutan-text p {
+    @apply leading-relaxed;
+  }
+
+  /* ---- Staff grid ---- */
+  .staff-grid {
+    @apply grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-6 mt-5;
+  }
+  .staff-card {
+    @apply text-center bg-white border border-slate-200 rounded-2xl p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+  }
+  .staff-card img, .staff-card .photo-placeholder.avatar {
+    @apply w-24 h-24 rounded-full object-cover mx-auto mb-3 block border-4 border-transparent ring-4 ring-brand/20;
+  }
+  .staff-card h4 {
+    @apply m-1 mb-0.5 text-base;
+  }
+  .staff-card p {
+    @apply m-0 text-slate-500 text-sm;
+  }
+  .struktur-list {
+    @apply list-none p-0;
+  }
+  .struktur-list li {
+    @apply py-2.5 border-b border-slate-200;
+  }
+
+  /* ---- Forms ---- */
+  .field {
+    @apply mb-4 flex flex-col gap-1.5;
+  }
+  .field label {
+    @apply font-semibold text-sm;
+  }
+  .field input, .field select, .field textarea {
+    @apply p-2.5 px-3 border border-slate-200 rounded-xl text-sm font-sans transition duration-200;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    @apply outline-none border-brand ring-2 ring-brand/20;
+  }
+  .field-row {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-4;
+  }
+  .checkbox-field label {
+    @apply flex items-center gap-2 font-medium flex-row;
+  }
+  .error-text {
+    @apply text-red-600 text-sm;
+  }
+  .hint {
+    @apply text-slate-500 text-sm;
+  }
+  .preview-thumb {
+    @apply w-[120px] h-[90px] object-cover rounded-lg border border-slate-200;
+  }
+
+  /* ---- Admin ---- */
+  .admin-login-page {
+    @apply min-h-screen flex items-center justify-center bg-slate-50 p-6;
+  }
+  .admin-login-form {
+    @apply bg-white border border-slate-200 rounded-2xl p-8 w-[340px] shadow-soft;
+  }
+  .admin-shell {
+    @apply grid grid-cols-1 md:grid-cols-[250px_1fr] min-h-screen;
+  }
+  .admin-sidebar {
+    @apply bg-brand-gradient text-white p-6 flex flex-col;
+  }
+  .admin-sidebar h2 {
+    @apply mt-0 text-lg text-white;
+  }
+  .admin-sidebar nav {
+    @apply flex flex-col gap-1.5 flex-1;
+  }
+  .admin-sidebar nav a {
+    @apply px-3 py-2 rounded-xl text-sm opacity-90 transition duration-200;
+  }
+  .admin-sidebar nav a.active, .admin-sidebar nav a:hover {
+    @apply bg-white/20 opacity-100;
+  }
+  .admin-sidebar-footer {
+    @apply border-t border-white/25 pt-4 text-sm;
+  }
+  .admin-content {
+    @apply p-8 max-w-[960px];
+  }
+  .admin-form {
+    @apply bg-white border border-slate-200 rounded-2xl p-7 max-w-[680px] shadow-sm;
+  }
+  .admin-form-inline {
+    @apply flex gap-2 flex-wrap items-end my-4;
+  }
+  .admin-form-inline input {
+    @apply p-2 px-3 border border-slate-200 rounded-xl;
+  }
+  .admin-table {
+    @apply w-full border-collapse mt-6 bg-white rounded-2xl overflow-hidden shadow-sm;
+  }
+  .admin-table th, .admin-table td {
+    @apply text-left p-3 border-b border-slate-200 text-sm;
+  }
+  .admin-table th {
+    @apply bg-slate-100 font-display;
+  }
+  .admin-list {
+    @apply list-none p-0;
+  }
+  .admin-list li {
+    @apply flex justify-between items-center py-2.5 border-b border-slate-200 gap-4;
+  }
+  .admin-gallery-grid {
+    @apply grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-4 mt-6;
+  }
+  .admin-gallery-item {
+    @apply bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm;
+  }
+  .admin-gallery-item img {
+    @apply w-full h-[120px] object-cover rounded-lg mb-2;
+  }
+  .admin-gallery-item h4 {
+    @apply m-1 text-sm;
+  }
+  .admin-gallery-item .meta {
+    @apply text-slate-500 text-xs my-1;
+  }
+  .thumb {
+    @apply w-12 h-12 object-cover rounded-lg;
+  }
+  .admin-galeri-manager {
+    @apply mt-8 pt-6 border-t-2 border-dashed border-slate-200;
+  }
+
+  /* ---- Page header (kept; PageHeader.jsx uses inline Tailwind) ---- */
+  .page-header {
+    @apply relative overflow-hidden bg-brand-gradient text-white py-14 px-5 mb-2 rounded-b-3xl;
+  }
+  .page-header-inner {
+    @apply relative z-10;
+  }
+  .page-header-inner h1 {
+    @apply text-white text-4xl mb-2 drop-shadow-md;
+  }
+  .page-header-inner p {
+    @apply text-white/90 m-0 text-[1.05rem] max-w-[640px];
+  }
+}
+
+/* ---- Navbar dropdowns ---- */
+.nav-dropdown {
+  @apply md:absolute left-0 top-full bg-slate-800 border-t border-slate-700 md:min-w-[200px] shadow-lg z-50;
+}
+.nav-dropdown a {
+  @apply block px-4 py-2.5 text-sm text-slate-200 transition hover:bg-slate-700 hover:text-white;
+}
+
+/* ============================================================
+   FOOTBALL ACADEMY — extra components
+   ============================================================ */
+@layer components {
+  /* ---- Hero ---- */
+  .hero-academy {
+    @apply relative overflow-hidden text-white text-center;
+  }
+  .hero-academy .hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-b from-brand/80 via-brand/70 to-brand;
+  }
+  .hero-academy .hero-inner {
+    @apply relative z-10 max-w-[1140px] mx-auto px-5 py-24;
+  }
+  .badge-pill {
+    @apply inline-block bg-accent-gradient text-brand font-bold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full shadow-gold;
+  }
+
+  /* ---- Position / age-group badge ---- */
+  .tag {
+    @apply inline-block bg-brand/10 text-brand text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .tag-gold {
+    @apply inline-block bg-accent/20 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+
+  /* ---- Player / participant card ---- */
+  .player-card {
+    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+  }
+  .player-card .player-photo {
+    @apply w-full aspect-square object-cover bg-slate-100;
+  }
+  .player-card .player-number {
+    @apply absolute top-2 right-2 bg-brand text-accent font-display font-bold text-lg w-9 h-9 rounded-full flex items-center justify-center shadow-glow;
+  }
+  .player-card-body {
+    @apply p-4;
+  }
+
+  /* ---- Coach card ---- */
+  .coach-card {
+    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+  }
+  .coach-card img, .coach-card .photo-placeholder.avatar {
+    @apply w-full aspect-[4/5] object-cover;
+  }
+  .coach-card-body {
+    @apply p-5;
+  }
+
+  /* ---- Schedule table ---- */
+  .schedule-table {
+    @apply w-full border-collapse mt-6 bg-white rounded-2xl overflow-hidden shadow-sm;
+  }
+  .schedule-table th {
+    @apply bg-brand text-white text-left p-3 text-sm font-display uppercase tracking-wide;
+  }
+  .schedule-table td {
+    @apply text-left p-3 border-b border-slate-100 text-sm;
+  }
+  .schedule-table tr:hover td {
+    @apply bg-slate-50;
+  }
+
+  /* ---- Testimonial card ---- */
+  .testimonial-card {
+    @apply bg-white border border-slate-200 rounded-2xl p-6 shadow-sm relative;
+  }
+  .testimonial-stars {
+    @apply text-accent text-sm mb-2 tracking-wider;
+  }
+  .testimonial-quote {
+    @apply text-slate-600 italic leading-relaxed mb-4;
+  }
+  .testimonial-author {
+    @apply flex items-center gap-3 mt-3;
+  }
+
+  /* ---- Partner logo strip ---- */
+  .partner-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 mt-6;
+  }
+  .partner-card {
+    @apply bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+  }
+  .partner-card img {
+    @apply h-14 object-contain;
+  }
+
+  /* ---- Program card ---- */
+  .program-card {
+    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft flex flex-col;
+  }
+  .program-card img {
+    @apply w-full h-44 object-cover;
+  }
+  .program-card-body {
+    @apply p-5 flex-1 flex flex-col;
+  }
+}
