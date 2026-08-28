@@ -12,7 +12,7 @@ export default function Testimonial() {
   return (
     <div className="page-content">
       <PageHeader title="Testimonial" subtitle="Kata mereka tentang akademi kami" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((t) => (
             <div className="testimonial-card" key={t.id}>
@@ -26,7 +26,7 @@ export default function Testimonial() {
                 )}
                 <div>
                   <p className="font-semibold text-sm">{t.nama}</p>
-                  <p className="text-xs text-slate-500">{t.peran}</p>
+                  <p className="text-xs text-muted">{t.peran}</p>
                 </div>
               </div>
             </div>

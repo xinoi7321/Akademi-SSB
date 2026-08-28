@@ -5,11 +5,18 @@ const path = require('path');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+const corsOrigin = process.env.CORS_ORIGIN;
+if (!corsOrigin || corsOrigin === '*') {
+  console.warn('CORS_ORIGIN tidak diatur atau bernilai "*". Menonaktifkan CORS untuk semua origin (lawan).');
+  app.use(cors({ origin: false, credentials: true }));
+} else {
+  app.use(cors({ origin: corsOrigin, credentials: true }));
+}
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use(require('./middleware/security'));
 
-app.use('/api/auth', require('./routes/auth'));
+app.use('/api/auth', require('./middleware/rateLimit')({ max: 5, windowMs: 15 * 60 * 1000 }), require('./routes/auth'));
 app.use('/api/upload', require('./routes/upload'));
 app.use('/api/profil-akademi', require('./routes/profilAkademi'));
 app.use('/api/sambutan', require('./routes/sambutan'));
@@ -34,7 +41,8 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 // Error handler (termasuk error dari multer, mis. file terlalu besar/format salah)
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(err.status || 500).json({ error: err.message || 'Terjadi kesalahan server.' });
+  const message = err.status === 429 ? err.message : 'Terjadi kesalahan server.';
+  res.status(err.status || 500).json({ error: message });
 });
 
 const PORT = process.env.PORT || 4000;

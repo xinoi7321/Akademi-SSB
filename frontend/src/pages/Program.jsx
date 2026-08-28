@@ -12,7 +12,7 @@ export default function Program() {
   return (
     <div className="page-content">
       <PageHeader title="Program Latihan" subtitle="Jenjang pengembangan pemain sesuai kelompok usia" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         <div className="card-grid">
           {items.map((p) => (
             <div className="program-card" key={p.id}>
@@ -24,7 +24,7 @@ export default function Program() {
               <div className="program-card-body">
                 {p.kelompok_usia && <span className="tag-gold mb-2 w-fit">{p.kelompok_usia}</span>}
                 <h3 className="text-lg font-display font-bold mt-2 mb-1">{p.nama}</h3>
-                <p className="text-sm text-slate-500">{p.deskripsi}</p>
+                <p className="text-sm text-muted">{p.deskripsi}</p>
               </div>
             </div>
           ))}

@@ -4,8 +4,11 @@ const pool = require('./pool');
 require('dotenv').config();
 
 async function seed() {
-  const username = process.env.ADMIN_DEFAULT_USERNAME || 'admin';
-  const password = process.env.ADMIN_DEFAULT_PASSWORD || 'admin123';
+  if (!process.env.ADMIN_DEFAULT_USERNAME || !process.env.ADMIN_DEFAULT_PASSWORD) {
+    throw new Error('ADMIN_DEFAULT_USERNAME dan ADMIN_DEFAULT_PASSWORD harus diatur di environment variable.');
+  }
+  const username = process.env.ADMIN_DEFAULT_USERNAME;
+  const password = process.env.ADMIN_DEFAULT_PASSWORD;
   const hash = await bcrypt.hash(password, 10);
 
   await pool.query(
@@ -187,7 +190,7 @@ async function seed() {
     await pool.query('INSERT INTO prestasi (judul, nama_peserta, tingkat, tahun, urutan) SELECT $1,$2,$3,$4,$5 WHERE NOT EXISTS (SELECT 1 FROM prestasi WHERE judul=$1)', [judul, peserta, tingkat, tahun, i]);
   }
 
-  console.log(`Seed selesai. Login admin -> username: "${username}", password: "${password}"`);
+  console.log('Seed selesai.');
   await pool.end();
 }
 

@@ -13,7 +13,7 @@ export default function Berita() {
   return (
     <div className="page-content">
       <PageHeader title="News" subtitle="Berita dan informasi terbaru akademi" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         <div className="card-grid">
           {items.map((b) => (
             <Link to={`/berita/${b.id}`} className="clickable-card" key={b.id}>
@@ -24,7 +24,7 @@ export default function Berita() {
               )}
               <div className="p-4">
                 <h3 className="text-base mb-1">{b.judul}</h3>
-                <p className="text-sm text-slate-500 line-clamp-3">{b.deskripsi}</p>
+                <p className="text-sm text-muted line-clamp-3">{b.deskripsi}</p>
               </div>
             </Link>
           ))}

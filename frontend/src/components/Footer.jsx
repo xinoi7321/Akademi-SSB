@@ -22,15 +22,22 @@ export default function Footer() {
     if (!sosmed) return '#';
     const val = (sosmed[key] || '').trim();
     if (!val) return '#';
-    if (val.startsWith('http')) return val;
+    if (val.startsWith('http')) {
+      try {
+        const u = new URL(val);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return val;
+      } catch {
+        return '#';
+      }
+    }
     return links.find((l) => l.key === key)?.base + val;
   }
 
   return (
-    <footer className="text-center text-white bg-brand-gradient py-10 px-4 mt-14 rounded-t-3xl">
+    <footer className="text-center text-white bg-brand py-10 px-4 mt-14 rounded-t-3xl">
       <div className="max-w-[1140px] mx-auto">
         {profil?.logo && (
-          <img src={fileUrl(profil.logo)} alt="Logo" className="w-14 h-14 object-contain bg-slate-100 rounded-full p-2 mx-auto mb-3" />
+          <img src={fileUrl(profil.logo)} alt="Logo" className="w-14 h-14 object-contain mx-auto mb-3" />
         )}
         <h3 className="font-display text-xl mb-1">{profil?.nama_akademi || 'Garuda Muda Football Academy'}</h3>
         {profil?.alamat && <p className="opacity-80 text-sm mb-1">{profil.alamat}</p>}
@@ -43,11 +50,11 @@ export default function Footer() {
         </div>
         <div className="flex gap-4 justify-center flex-wrap mt-3 mb-2">
           {links.map((l) => (
-            <a key={l.key} href={href(l.key)} target="_blank" rel="noreferrer" className="opacity-90 hover:opacity-100">{l.label}</a>
+             <a key={l.key} href={href(l.key)} target="_blank" rel="noopener noreferrer" className="opacity-90 hover:opacity-100">{l.label}</a>
           ))}
         </div>
         <p className="my-1 opacity-95">&copy; {new Date().getFullYear()} {profil?.nama_akademi || 'Garuda Muda Football Academy'}. Dikelola melalui panel admin.</p>
-        <a href="/admin/login" className="inline-block mt-1 text-white bg-slate-100/20 px-4 py-1.5 rounded-full font-semibold transition hover:bg-slate-100/30">Login Admin</a>
+        <a href="/admin/login" className="inline-block mt-1 text-white bg-white/20 px-4 py-1.5 rounded-full font-semibold transition hover:bg-white/30">Login Admin</a>
       </div>
     </footer>
   );

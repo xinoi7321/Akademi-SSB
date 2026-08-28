@@ -14,14 +14,14 @@ const storage = multer.diskStorage({
   },
 });
 
-const allowedTypes = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg'];
+const allowedTypes = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
 
 function fileFilter(req, file, cb) {
   const ext = path.extname(file.originalname).toLowerCase();
   if (allowedTypes.includes(ext)) {
     cb(null, true);
   } else {
-    cb(new Error('Format file tidak didukung. Gunakan JPG, PNG, WEBP, GIF, atau SVG.'));
+    cb(new Error('Format file tidak didukung. Gunakan JPG, PNG, WEBP, atau GIF.'));
   }
 }
 

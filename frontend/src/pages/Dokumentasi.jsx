@@ -13,7 +13,7 @@ export default function Dokumentasi() {
   return (
     <div className="page-content">
       <PageHeader title="Dokumentasi Kegiatan" subtitle="Momen-momen kegiatan akademi" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         <p className="page-lead">Klik salah satu album untuk melihat galeri fotonya.</p>
         <div className="card-grid">
           {items.map((d) => (
@@ -25,7 +25,7 @@ export default function Dokumentasi() {
               )}
               <div className="p-4">
                 <h3 className="text-base mb-1">{d.judul}</h3>
-                {d.tanggal && <p className="text-sm text-slate-500">{d.tanggal}</p>}
+                {d.tanggal && <p className="text-sm text-muted">{d.tanggal}</p>}
               </div>
             </Link>
           ))}

@@ -21,10 +21,10 @@ export default function LogoResmi() {
               className="max-w-full h-auto"
               style={{ maxHeight: '500px', objectFit: 'contain' }}
             />
-            {logo.keterangan && <p className="mt-4 text-slate-600">{logo.keterangan}</p>}
+            {logo.keterangan && <p className="mt-4 text-muted">{logo.keterangan}</p>}
           </div>
         ) : (
-          <p className="text-slate-500 text-center">Belum ada logo.</p>
+          <p className="text-muted text-center">Belum ada logo.</p>
         )}
       </div>
     </div>

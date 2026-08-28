@@ -18,7 +18,7 @@ export default function AdminLogin() {
       await login(username, password);
       navigate('/admin');
     } catch (err) {
-      setError(err.message);
+      setError('Username atau password salah.');
     } finally {
       setLoading(false);
     }
@@ -40,7 +40,7 @@ export default function AdminLogin() {
         <button type="submit" className="btn" disabled={loading}>
           {loading ? 'Memproses...' : 'Masuk'}
         </button>
-        <Link to="/" className="btn btn-outline block w-full text-center mt-3">← Kembali ke Beranda</Link>
+        <Link to="/" className="btn-ghost block w-full text-center mt-3">← Kembali ke Beranda</Link>
       </form>
     </div>
   );

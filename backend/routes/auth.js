@@ -21,6 +21,7 @@ router.post('/login', async (req, res) => {
     if (!valid) return res.status(401).json({ error: 'Username atau password salah.' });
 
     const token = jwt.sign({ id: user.id, username: user.username }, process.env.JWT_SECRET, {
+      algorithm: 'HS256',
       expiresIn: '12h',
     });
 

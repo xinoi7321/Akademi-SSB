@@ -63,8 +63,8 @@ function SectionHead({ eyebrow, title, cta, ctaTo }) {
   return (
     <div className="flex items-end justify-between mb-6 flex-wrap gap-3">
       <div>
-        {eyebrow && <p className="text-accent font-bold text-xs uppercase tracking-widest mb-1">{eyebrow}</p>}
-        <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-800">{title}</h2>
+         {eyebrow && <p className="text-brand font-bold text-xs uppercase tracking-widest mb-1">{eyebrow}</p>}
+        <h2 className="text-2xl sm:text-3xl font-display font-bold text-ink">{title}</h2>
       </div>
       {cta && (
         <Link to={ctaTo} className="text-sm font-semibold text-brand hover:underline">{cta} &rarr;</Link>
@@ -111,7 +111,7 @@ export default function Home() {
   useEffect(() => {
     setActiveHero(0);
     if (heroBackgrounds.length <= 1) return undefined;
-    const t = setInterval(() => setActiveHero((i) => (i + 1) % heroBackgrounds.length), 4500);
+    const t = setInterval(() => setActiveHero((i) => (i + 1) % heroBackgrounds.length), 4000);
     return () => clearInterval(t);
   }, [profil]);
 
@@ -135,7 +135,7 @@ export default function Home() {
         <div className="hero-overlay" />
         <div className="hero-inner">
           {profil?.logo && (
-            <img src={fileUrl(profil.logo)} alt="Logo akademi" className="w-20 h-20 object-contain bg-slate-100 rounded-2xl p-2 shadow-lg mx-auto mb-5" />
+            <img src={fileUrl(profil.logo)} alt="Logo akademi" className="w-20 h-20 object-contain mx-auto mb-5" />
           )}
           <span className="badge-pill mb-4">Football Academy</span>
           <h1 className="text-white text-4xl sm:text-6xl font-display font-bold mb-4 drop-shadow-md leading-tight">
@@ -154,14 +154,14 @@ export default function Home() {
       {/* Statistik */}
       {statistik.length > 0 && (
         <AnimatedSection>
-          <section className="bg-slate-100 border-b border-slate-200">
+          <section className="bg-surface2 border-b border-line">
             <div className="max-w-[1140px] mx-auto px-5 py-10 grid grid-cols-2 md:grid-cols-4 gap-6">
               {statistik.map((s) => (
                 <div key={s.id} className="text-center">
                   <p className="text-4xl font-display font-bold text-brand">
                     <AnimatedNumber value={s.nilai} />
                   </p>
-                  <p className="text-sm text-slate-500 mt-1 uppercase tracking-wide font-semibold">{s.label}</p>
+                  <p className="text-sm text-muted mt-1 uppercase tracking-wide font-semibold">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -181,11 +181,11 @@ export default function Home() {
                   <div className="photo-placeholder avatar w-32 h-32 mx-auto md:mx-0">{sambutan.nama_direktur?.[0] || 'D'}</div>
                 )}
                 <h3 className="text-center md:text-left mt-2 font-bold">{sambutan.nama_direktur}</h3>
-                <p className="text-center md:text-left text-sm text-slate-500">{sambutan.jabatan}</p>
+                <p className="text-center md:text-left text-sm text-muted">{sambutan.jabatan}</p>
               </div>
               <div>
-                <p className="text-accent font-bold text-xs uppercase tracking-widest mb-2">Sambutan</p>
-                <p className="text-slate-600 leading-relaxed line-clamp-6">
+                <p className="text-brand font-bold text-xs uppercase tracking-widest mb-2">Sambutan</p>
+                <p className="text-muted leading-relaxed line-clamp-6">
                   {sambutan.teks?.slice(0, 420)}{sambutan.teks?.length > 420 ? '…' : ''}
                 </p>
                 <Link to="/sambutan" className="btn mt-4 inline-block">Baca Selengkapnya</Link>
@@ -206,18 +206,18 @@ export default function Home() {
                 <div className="program-card-body">
                   {p.kelompok_usia && <span className="tag-gold w-fit">{p.kelompok_usia}</span>}
                   <h3 className="text-base font-display font-bold mt-2 mb-1">{p.nama}</h3>
-                  <p className="text-sm text-slate-500 line-clamp-2">{p.deskripsi}</p>
+                  <p className="text-sm text-muted line-clamp-2">{p.deskripsi}</p>
                 </div>
               </Link>
             ))}
           </div>
-          {program.length === 0 && <p className="text-slate-500">Belum ada data program latihan.</p>}
+          {program.length === 0 && <p className="text-muted">Belum ada data program latihan.</p>}
         </section>
       </AnimatedSection>
 
       {/* Pelatih */}
       <AnimatedSection>
-        <section className="bg-slate-100 border-y border-slate-200 py-14">
+        <section className="bg-surface2 border-y border-line py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Tim Kepelatihan" title="Pelatih Kami" cta="Lihat semua pelatih" ctaTo="/pelatih" />
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -226,44 +226,46 @@ export default function Home() {
                   {c.foto ? <img src={fileUrl(c.foto)} alt={c.nama} /> : <div className="photo-placeholder avatar aspect-[4/5] rounded-none w-full h-auto">{c.nama?.[0]}</div>}
                   <div className="coach-card-body">
                     <h4 className="font-display font-bold text-sm">{c.nama}</h4>
-                    <p className="text-xs text-accent font-semibold">{c.jabatan}</p>
+                    <p className="text-xs text-brand font-semibold">{c.jabatan}</p>
                   </div>
                 </Link>
               ))}
             </div>
-            {pelatih.length === 0 && <p className="text-slate-500">Belum ada data pelatih.</p>}
+            {pelatih.length === 0 && <p className="text-muted">Belum ada data pelatih.</p>}
           </div>
         </section>
       </AnimatedSection>
 
       {/* Jadwal Latihan */}
       <AnimatedSection>
-        <section className="max-w-[1140px] mx-auto px-5 my-14">
-          <SectionHead eyebrow="Rutin Mingguan" title="Jadwal Latihan" cta="Lihat jadwal lengkap" ctaTo="/jadwal" />
-          <div className="overflow-x-auto">
-            <table className="schedule-table">
-              <thead>
-                <tr><th>Kelompok Usia</th><th>Hari</th><th>Jam</th><th>Lokasi</th></tr>
-              </thead>
-              <tbody>
-                {jadwal.slice(0, 5).map((j) => (
-                  <tr key={j.id}>
-                    <td><span className="tag-gold">{j.kelompok_usia}</span></td>
-                    <td className="font-semibold">{j.hari}</td>
-                    <td>{j.jam_mulai} - {j.jam_selesai}</td>
-                    <td>{j.lokasi}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <section className="bg-surface2 border-y border-line py-14">
+          <div className="max-w-[1140px] mx-auto px-5">
+            <SectionHead eyebrow="Rutin Mingguan" title="Jadwal Latihan" cta="Lihat jadwal lengkap" ctaTo="/jadwal" />
+            <div className="overflow-x-auto">
+              <table className="schedule-table">
+                <thead>
+                  <tr><th>Kelompok Usia</th><th>Hari</th><th>Jam</th><th>Lokasi</th></tr>
+                </thead>
+                <tbody>
+                  {jadwal.slice(0, 5).map((j) => (
+                    <tr key={j.id}>
+                      <td><span className="tag-gold">{j.kelompok_usia}</span></td>
+                      <td className="font-semibold">{j.hari}</td>
+                      <td>{j.jam_mulai} - {j.jam_selesai}</td>
+                      <td>{j.lokasi}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {jadwal.length === 0 && <p className="text-muted mt-4">Belum ada jadwal latihan.</p>}
           </div>
-          {jadwal.length === 0 && <p className="text-slate-500 mt-4">Belum ada jadwal latihan.</p>}
         </section>
       </AnimatedSection>
 
       {/* Peserta */}
       <AnimatedSection>
-        <section className="bg-slate-100 border-y border-slate-200 py-14">
+        <section className="bg-surface2 border-y border-line py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Skuad Akademi" title="Peserta" cta="Lihat semua peserta" ctaTo="/peserta" />
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -282,7 +284,7 @@ export default function Home() {
                 </Link>
               ))}
             </div>
-            {peserta.length === 0 && <p className="text-slate-500">Belum ada data peserta.</p>}
+            {peserta.length === 0 && <p className="text-muted">Belum ada data peserta.</p>}
           </div>
         </section>
       </AnimatedSection>
@@ -297,18 +299,18 @@ export default function Home() {
                 {f.thumbnail ? <img src={fileUrl(f.thumbnail)} alt={f.nama} /> : <div className="photo-placeholder">{f.nama}</div>}
                 <div className="p-4">
                   <h3 className="text-base mb-1">{f.nama}</h3>
-                  <p className="text-sm text-slate-500 line-clamp-2">{f.deskripsi}</p>
+                  <p className="text-sm text-muted line-clamp-2">{f.deskripsi}</p>
                 </div>
               </Link>
             ))}
           </div>
-          {fasilitas.length === 0 && <p className="text-slate-500">Belum ada data fasilitas.</p>}
+          {fasilitas.length === 0 && <p className="text-muted">Belum ada data fasilitas.</p>}
         </section>
       </AnimatedSection>
 
       {/* Dokumentasi */}
       <AnimatedSection>
-        <section className="bg-slate-100 border-y border-slate-200 py-14">
+        <section className="bg-surface2 border-y border-line py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Momen Akademi" title="Dokumentasi Kegiatan" cta="Lihat semua dokumentasi" ctaTo="/dokumentasi" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -317,38 +319,40 @@ export default function Home() {
                   {d.thumbnail ? <img src={fileUrl(d.thumbnail)} alt={d.judul} /> : <div className="photo-placeholder">{d.judul}</div>}
                   <div className="p-4">
                     <h3 className="text-base mb-1">{d.judul}</h3>
-                    {d.tanggal && <p className="text-sm text-slate-500">{d.tanggal}</p>}
+                    {d.tanggal && <p className="text-sm text-muted">{d.tanggal}</p>}
                   </div>
                 </Link>
               ))}
             </div>
-            {dokumentasi.length === 0 && <p className="text-slate-500">Belum ada dokumentasi kegiatan.</p>}
+            {dokumentasi.length === 0 && <p className="text-muted">Belum ada dokumentasi kegiatan.</p>}
           </div>
         </section>
       </AnimatedSection>
 
       {/* Prestasi */}
       <AnimatedSection>
-        <section className="max-w-[1140px] mx-auto px-5 my-14">
-          <SectionHead eyebrow="Pencapaian" title="Prestasi" cta="Lihat semua prestasi" ctaTo="/prestasi" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {prestasi.slice(0, 3).map((p) => (
-              <Link to="/prestasi" className="clickable-card" key={p.id}>
-                {p.foto ? <img src={fileUrl(p.foto)} alt={p.judul} /> : <div className="photo-placeholder">🏆 {p.judul}</div>}
-                <div className="p-4">
-                  <h3 className="text-base mb-1">{p.judul}</h3>
-                  <p className="text-sm text-slate-500">{p.tingkat} {p.tingkat && p.tahun ? '·' : ''} {p.tahun}</p>
-                </div>
-              </Link>
-            ))}
+        <section className="bg-surface2 border-y border-line">
+          <div className="max-w-[1140px] mx-auto px-5 my-14">
+            <SectionHead eyebrow="Pencapaian" title="Prestasi" cta="Lihat semua prestasi" ctaTo="/prestasi" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {prestasi.slice(0, 3).map((p) => (
+                <Link to="/prestasi" className="clickable-card" key={p.id}>
+                  {p.foto ? <img src={fileUrl(p.foto)} alt={p.judul} /> : <div className="photo-placeholder">🏆 {p.judul}</div>}
+                  <div className="p-4">
+                    <h3 className="text-base mb-1">{p.judul}</h3>
+                    <p className="text-sm text-muted">{p.tingkat} {p.tingkat && p.tahun ? '·' : ''} {p.tahun}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            {prestasi.length === 0 && <p className="text-muted">Belum ada data prestasi.</p>}
           </div>
-          {prestasi.length === 0 && <p className="text-slate-500">Belum ada data prestasi.</p>}
         </section>
       </AnimatedSection>
 
       {/* Testimonial */}
       <AnimatedSection>
-        <section className="bg-slate-100 border-y border-slate-200 py-14">
+        <section className="bg-surface2 border-y border-line py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Kata Mereka" title="Testimonial" cta="Lihat semua testimonial" ctaTo="/testimonial" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -360,39 +364,41 @@ export default function Home() {
                     {t.foto ? <img src={fileUrl(t.foto)} alt={t.nama} className="w-10 h-10 rounded-full object-cover" /> : <div className="photo-placeholder avatar w-10 h-10 text-sm">{t.nama?.[0]}</div>}
                     <div>
                       <p className="font-semibold text-sm">{t.nama}</p>
-                      <p className="text-xs text-slate-500">{t.peran}</p>
+                      <p className="text-xs text-muted">{t.peran}</p>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            {testimonial.length === 0 && <p className="text-slate-500">Belum ada testimonial.</p>}
+            {testimonial.length === 0 && <p className="text-muted">Belum ada testimonial.</p>}
           </div>
         </section>
       </AnimatedSection>
 
       {/* News */}
       <AnimatedSection>
-        <section className="max-w-[1140px] mx-auto px-5 my-14">
-          <SectionHead eyebrow="Info Terbaru" title="News" cta="Lihat semua news" ctaTo="/berita" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {berita.slice(0, 3).map((b) => (
-              <Link to={`/berita/${b.id}`} className="clickable-card" key={b.id}>
-                {b.foto ? <img src={fileUrl(b.foto)} alt={b.judul} /> : <div className="photo-placeholder">{b.judul}</div>}
-                <div className="p-4">
-                  <h3 className="text-base mb-1">{b.judul}</h3>
-                  <p className="text-sm text-slate-500 line-clamp-3">{b.deskripsi}</p>
-                </div>
-              </Link>
-            ))}
+        <section className="bg-surface2 border-y border-line">
+          <div className="max-w-[1140px] mx-auto px-5 my-14">
+            <SectionHead eyebrow="Info Terbaru" title="News" cta="Lihat semua news" ctaTo="/berita" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {berita.slice(0, 3).map((b) => (
+                <Link to={`/berita/${b.id}`} className="clickable-card" key={b.id}>
+                  {b.foto ? <img src={fileUrl(b.foto)} alt={b.judul} /> : <div className="photo-placeholder">{b.judul}</div>}
+                  <div className="p-4">
+                    <h3 className="text-base mb-1">{b.judul}</h3>
+                    <p className="text-sm text-muted line-clamp-3">{b.deskripsi}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            {berita.length === 0 && <p className="text-muted">Belum ada berita.</p>}
           </div>
-          {berita.length === 0 && <p className="text-slate-500">Belum ada berita.</p>}
         </section>
       </AnimatedSection>
 
       {/* Partnership */}
       <AnimatedSection>
-        <section className="bg-slate-100 border-t border-slate-200 py-14">
+        <section className="bg-surface2 border-t border-line py-14">
           <div className="max-w-[1140px] mx-auto px-5">
             <SectionHead eyebrow="Didukung Oleh" title="Partnership" cta="Lihat semua mitra" ctaTo="/partnership" />
             <div className="partner-grid">
@@ -403,14 +409,14 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            {partnership.length === 0 && <p className="text-slate-500">Belum ada data partnership.</p>}
+            {partnership.length === 0 && <p className="text-muted">Belum ada data partnership.</p>}
           </div>
         </section>
       </AnimatedSection>
 
       {/* CTA */}
       <AnimatedSection>
-        <section className="bg-brand-gradient text-white text-center py-16 px-5 mx-5 mb-10 rounded-3xl max-w-[1140px] lg:mx-auto">
+        <section className="bg-brand text-white text-center py-16 px-5 mx-5 mb-10 rounded-3xl max-w-[1140px] lg:mx-auto">
           <h2 className="text-3xl font-display font-bold mb-3">Siap Bergabung Bersama Kami?</h2>
           <p className="text-white/90 mb-6 max-w-xl mx-auto">Daftarkan putra-putri Anda dan mulai perjalanan menuju mimpi menjadi pemain sepak bola profesional.</p>
           <Link to="/kontak" className="btn">Hubungi Kami</Link>

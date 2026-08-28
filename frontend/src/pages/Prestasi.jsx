@@ -12,7 +12,7 @@ export default function Prestasi() {
   return (
     <div className="page-content">
       <PageHeader title="Prestasi" subtitle="Beragam trofi dan pencapaian yang diraih akademi" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         <p className="page-lead">Dokumentasi foto pencapaian tim dan peserta akademi.</p>
         <div className="gallery-grid">
           {items.map((p) => (

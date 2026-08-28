@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS sambutan (
   id SMALLINT PRIMARY KEY DEFAULT 1,
   aktif BOOLEAN DEFAULT TRUE,
   nama_direktur TEXT DEFAULT '',
-  jabatan TEXT DEFAULT 'Direktur Akademi',
+  jabatan TEXT DEFAULT 'Ketua Akademi',
   foto TEXT DEFAULT '',
   teks TEXT DEFAULT '',
   CONSTRAINT single_row_sambutan CHECK (id = 1)

@@ -54,9 +54,9 @@ export default function Navbar() {
       <div className="max-w-[1140px] mx-auto px-5 flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2 font-display font-bold text-lg text-white tracking-wide">
           {profil?.logo ? (
-            <img src={fileUrl(profil.logo)} alt="Logo" className="w-9 h-9 object-contain bg-slate-100 rounded-full p-1" />
+            <img src={fileUrl(profil.logo)} alt="Logo" className="w-9 h-9 object-contain" />
           ) : (
-            <span className="w-9 h-9 rounded-full bg-accent-gradient flex items-center justify-center text-brand font-bold">⚽</span>
+            <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-brand font-bold">⚽</span>
           )}
           <span>{profil?.singkatan || 'GMFA'}</span>
         </Link>
@@ -85,7 +85,7 @@ export default function Navbar() {
                     end={m.end}
                     className={({ isActive }) =>
                       `block px-4 py-3 text-sm font-medium transition hover:bg-brand3/40 ${
-                        isActive ? 'bg-accent text-brand font-semibold' : 'text-white'
+                        isActive ? 'bg-white text-brand font-semibold' : 'text-white'
                       }`
                     }
                   >
@@ -100,7 +100,7 @@ export default function Navbar() {
                           to={c.to}
                           className={({ isActive }) =>
                             `block px-4 py-2.5 text-sm transition hover:bg-brand3/40 ${
-                              isActive ? 'text-accent font-semibold' : 'text-slate-100'
+                               isActive ? 'text-brand font-semibold' : 'text-white'
                             }`
                           }
                         >
@@ -136,7 +136,7 @@ export default function Navbar() {
                   {m.children ? (
                     <>
                       <button
-                        className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-slate-100 hover:bg-brand3/40 rounded-xl transition"
+                        className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-white hover:bg-brand3/40 rounded-xl transition"
                         onClick={() => setExpanded(expanded === m.label ? null : m.label)}
                       >
                         {m.label}
@@ -150,7 +150,7 @@ export default function Navbar() {
                                 to={c.to}
                                 className={({ isActive }) =>
                                   `block px-4 py-2.5 text-sm rounded-lg transition ${
-                                    isActive ? 'bg-accent text-brand font-semibold' : 'text-slate-200 hover:bg-brand3/40'
+                                    isActive ? 'bg-white text-brand font-semibold' : 'text-white hover:bg-brand3/40'
                                   }`
                                 }
                                 onClick={closeDrawer}
@@ -168,7 +168,7 @@ export default function Navbar() {
                       end={m.end}
                       className={({ isActive }) =>
                         `block px-4 py-3 text-sm font-semibold rounded-xl transition ${
-                          isActive ? 'bg-accent text-brand' : 'text-slate-200 hover:bg-brand3/40'
+                          isActive ? 'bg-white text-brand' : 'text-white hover:bg-brand3/40'
                         }`
                       }
                       onClick={closeDrawer}

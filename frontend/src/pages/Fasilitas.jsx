@@ -13,7 +13,7 @@ export default function Fasilitas() {
   return (
     <div className="page-content">
       <PageHeader title="Fasilitas" subtitle="Sarana dan prasarana latihan standar akademi" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         <p className="page-lead">Klik salah satu fasilitas untuk melihat foto-fotonya.</p>
         <div className="card-grid">
           {items.map((f) => (

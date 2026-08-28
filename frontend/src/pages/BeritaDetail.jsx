@@ -19,7 +19,7 @@ export default function BeritaDetail() {
   return (
     <div className="page-content">
       <PageHeader title={berita.judul} subtitle="News Akademi" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         <Link to="/" className="back-link">← Kembali ke Beranda</Link>
 
         {allPhotos.length > 0 && (
@@ -27,7 +27,7 @@ export default function BeritaDetail() {
             <img
               src={fileUrl(allPhotos[activePhoto])}
               alt={berita.judul}
-              className="w-full max-h-[500px] object-contain rounded-2xl bg-slate-100"
+              className="w-full max-h-[500px] object-contain rounded-2xl bg-surface"
             />
             {allPhotos.length > 1 && (
               <div className="flex gap-2 mt-3 overflow-x-auto pb-2">
@@ -47,8 +47,8 @@ export default function BeritaDetail() {
           </div>
         )}
 
-        <div className="bg-slate-100 border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <p className="text-slate-600 leading-relaxed whitespace-pre-wrap">{berita.deskripsi}</p>
+        <div className="bg-surface border border-line rounded-2xl p-6 shadow-sm">
+          <p className="text-muted leading-relaxed whitespace-pre-wrap">{berita.deskripsi}</p>
         </div>
       </div>
     </div>

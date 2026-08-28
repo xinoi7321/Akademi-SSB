@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import ImageUploadField from '../../components/ImageUploadField';
 
-const empty = { aktif: true, nama_direktur: '', jabatan: 'Direktur Akademi', foto: '', teks: '' };
+const empty = { aktif: true, nama_Ketua: '', jabatan: 'Ketua Akademi', foto: '', teks: '' };
 
 export default function AdminSambutan() {
   const [form, setForm] = useState(empty);
@@ -29,7 +29,7 @@ export default function AdminSambutan() {
 
   return (
     <div>
-      <h1>Sambutan Direktur Akademi</h1>
+      <h1>Sambutan Ketua Akademi</h1>
       <form onSubmit={handleSubmit} className="admin-form">
         <div className="field checkbox-field">
           <label>
@@ -37,11 +37,11 @@ export default function AdminSambutan() {
             Tampilkan sambutan di beranda
           </label>
         </div>
-        <div className="field"><label>Nama Direktur Akademi</label>
-          <input value={form.nama_direktur} onChange={(e) => set('nama_direktur', e.target.value)} /></div>
+        <div className="field"><label>Nama Ketua Akademi</label>
+          <input value={form.nama_ketua} onChange={(e) => set('nama_ketua', e.target.value)} /></div>
         <div className="field"><label>Jabatan</label>
           <input value={form.jabatan} onChange={(e) => set('jabatan', e.target.value)} /></div>
-        <ImageUploadField label="Foto Direktur Akademi" value={form.foto} onChange={(url) => set('foto', url)} />
+        <ImageUploadField label="Foto Ketua Akademi" value={form.foto} onChange={(url) => set('foto', url)} />
         <div className="field"><label>Teks Sambutan</label>
           <textarea rows={8} value={form.teks} onChange={(e) => set('teks', e.target.value)} /></div>
         <button type="submit" className="btn">Simpan</button>

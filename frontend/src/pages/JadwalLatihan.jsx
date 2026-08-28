@@ -12,7 +12,7 @@ export default function JadwalLatihan() {
   return (
     <div className="page-content">
       <PageHeader title="Jadwal Latihan" subtitle="Jadwal latihan rutin tiap kelompok usia" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         <div className="overflow-x-auto">
           <table className="schedule-table">
             <thead>

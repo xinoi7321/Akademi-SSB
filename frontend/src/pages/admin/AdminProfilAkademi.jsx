@@ -37,7 +37,7 @@ export default function AdminProfilAkademi() {
 
   return (
     <div>
-      <h1>Identitas & Profil Akademi</h1>
+      <h1 className="text-2xl font-display font-bold text-ink mb-4">Identitas & Profil Akademi</h1>
       <form onSubmit={handleSubmit} className="admin-form">
         <div className="field"><label>Nama Akademi</label>
           <input value={form.nama_akademi} onChange={(e) => set('nama_akademi', e.target.value)} /></div>

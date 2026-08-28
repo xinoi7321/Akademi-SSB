@@ -22,18 +22,18 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div>
-      <h1 className="text-2xl font-display font-bold text-slate-800 mb-1">Selamat datang di Panel Admin</h1>
-      <p className="text-slate-500 mb-6">Pilih menu di bawah untuk mengelola konten website akademi sepak bola:</p>
+    <div className="bg-surface2/50 rounded-2xl p-6">
+      <h1 className="text-2xl font-display font-bold text-ink mb-1">Selamat datang di Panel Admin</h1>
+      <p className="text-muted mb-6">Pilih menu di bawah untuk mengelola konten website akademi sepak bola:</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {cards.map((c) => (
           <NavLink
             key={c.to}
             to={c.to}
-            className="bg-slate-100 border border-slate-200 rounded-2xl p-6 shadow-sm hover:-translate-y-1 transition duration-300 flex flex-col items-center gap-3 text-center"
+            className="bg-surface border border-line border-t-4 border-t-brand rounded-2xl p-6 shadow-sm hover:-translate-y-1 transition duration-300 flex flex-col items-center gap-3 text-center"
           >
             <span className="text-3xl">{c.icon}</span>
-            <span className="font-semibold text-slate-700 text-sm">{c.label}</span>
+            <span className="font-semibold text-ink text-sm">{c.label}</span>
           </NavLink>
         ))}
       </div>

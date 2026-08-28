@@ -4,30 +4,35 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palet ala FC Barcelona (barcaacademy.fcbarcelona.com)
-        brand: '#154284', // biru navy utama
-        brand2: '#0e2c58', // navy lebih gelap
-        brand3: '#1d4ed8', // biru aksen
-        brandRed: '#cd122d', // merah Barça
-        accent: '#fdc52c', // emas Barça (aksen dominan)
-        accent2: '#f5d796',
-        pitch: '#0f9d58',
-        ink: '#181733', // navy gelap untuk footer/bagian gelap
-        paper: '#eceef1', // abu-abu terang pengganti putih
+        brand: '#004d98',
+        brand2: '#a50044',
+        brand3: '#7a0035',
+        accent: '#edbb00',
+        barca: {
+          red: '#a50044',
+          blue: '#004d98',
+          yellow: '#edbb00',
+        },
+        ink: '#002b5c',
+        paper: '#ffffff',
+        surface: '#ffffff',
+        surface2: '#f0f4f8',
+        muted: '#5a6a7a',
+        line: '#dce4ec',
       },
       fontFamily: {
         sans: ['Lato', 'system-ui', 'sans-serif'],
         display: ['Playfair Display', 'Georgia', 'serif'],
       },
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(135deg,#154284 0%,#0e2c58 55%,#cd122d 100%)', // blaugrana (Barça)
-        'accent-gradient': 'linear-gradient(135deg,#f5d796 0%,#fdc52c 100%)',
-        'pitch-lines': "linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+        'brand-gradient': 'linear-gradient(135deg,#004d98 0%,#a50044 100%)',
+        'accent-gradient': 'linear-gradient(135deg,#edbb00 0%,#f5d547 100%)',
+        'pitch-lines': "linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
       },
       boxShadow: {
-        soft: '0 10px 30px rgba(21,66,132,0.12)',
-        glow: '0 6px 24px rgba(21,66,132,0.30)',
-        gold: '0 6px 20px rgba(253,197,44,0.35)',
+        soft: '0 10px 30px rgba(0,43,92,0.12)',
+        glow: '0 6px 24px rgba(0,43,92,0.30)',
+        gold: '0 6px 20px rgba(237,187,0,0.35)',
       },
       keyframes: {
         'fade-up': {

@@ -20,7 +20,7 @@ export default function Peserta() {
   return (
     <div className="page-content">
       <PageHeader title="Peserta" subtitle="Daftar pemain muda akademi kami" />
-      <div className="container">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
         {kelompokList.length > 1 && (
           <div className="flex flex-wrap gap-2 mb-6">
             {kelompokList.map((k) => (
@@ -28,7 +28,7 @@ export default function Peserta() {
                 key={k}
                 onClick={() => setFilter(k)}
                 className={`px-4 py-1.5 rounded-full text-sm font-semibold transition ${
-                  filter === k ? 'bg-brand text-white' : 'bg-slate-100 border border-slate-200 text-slate-600 hover:bg-slate-100'
+                  filter === k ? 'bg-brand text-white' : 'bg-surface border border-line text-muted hover:bg-surface'
                 }`}
               >
                 {k}

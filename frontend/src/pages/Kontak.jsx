@@ -12,8 +12,8 @@ export default function Kontak() {
   return (
     <div className="page-content">
       <PageHeader title="Kontak" subtitle="Hubungi kami untuk informasi pendaftaran dan lainnya" />
-      <div className="container">
-        <div className="bg-slate-100 border border-slate-200 rounded-2xl p-7 shadow-sm">
+      <div className="container bg-surface2 rounded-2xl border border-line p-6 shadow-sm">
+        <div className="bg-surface border border-line rounded-2xl p-7 shadow-sm">
           <p className="mb-2"><strong>Nama Akademi:</strong> {profil?.nama_akademi || '-'}</p>
           <p className="mb-2"><strong>Alamat:</strong> {profil?.alamat || '-'}</p>
           <p className="mb-2"><strong>Telepon:</strong> {profil?.telepon || '-'}</p>
